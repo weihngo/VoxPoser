@@ -141,7 +141,7 @@ class LMP:
                     exec_safe(to_exec.replace(s, f'# {s}'), gvars, lvars)
             except Exception as e:
                 print(f'Error: {e}')
-                import pdb ; pdb.set_trace()
+                raise
         else:
             exec_safe(to_exec, gvars, lvars)
 
@@ -171,7 +171,8 @@ def merge_dicts(dicts):
 def exec_safe(code_str, gvars=None, lvars=None):
     banned_phrases = ['import', '__']
     for phrase in banned_phrases:
-        assert phrase not in code_str
+        if phrase in code_str:
+            raise ValueError(f"Code contains banned phrase: '{phrase}'.")
   
     if gvars is None:
         gvars = {}
