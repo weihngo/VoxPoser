@@ -110,8 +110,7 @@ class DynamicObservation:
         try:
             assert callable(func) and not isinstance(func, dict), 'func must be callable or cannot be a dict'
         except AssertionError as e:
-            print(e)
-            import pdb; pdb.set_trace()
+            raise
         self.func = func
     
     def __get__(self, key):

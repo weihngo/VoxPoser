@@ -24,8 +24,15 @@ class DiskCache:
         return f"{key_hash}.pkl"
 
     def _load_cache(self):
+        # WARNING: pickle.load can execute arbitrary code. Only load cache files
+        # from trusted sources. Do not use cache directories shared with untrusted users.
         for filename in os.listdir(self.cache_dir):
-            with open(os.path.join(self.cache_dir, filename), 'rb') as file:
+            if not filename.endswith('.pkl'):
+                continue
+            filepath = os.path.join(self.cache_dir, filename)
+            if not os.path.isfile(filepath):
+                continue
+            with open(filepath, 'rb') as file:
                 key, value = pickle.load(file)
                 self.data[json.dumps(key)] = value
 
