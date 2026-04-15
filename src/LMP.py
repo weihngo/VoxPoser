@@ -50,7 +50,7 @@ class LMP:
     def _cached_api_call(self, **kwargs):
         # check whether completion endpoint or chat endpoint is used
         if kwargs['model'] != 'gpt-3.5-turbo-instruct' and \
-            any([chat_model in kwargs['model'] for chat_model in ['gpt-3.5', 'gpt-4', 'qwen-plus', 'qwen1.5-110b-chat']]):
+            any([chat_model in kwargs['model'] for chat_model in ['gpt-3.5', 'gpt-4', 'qwen']]):
             # add special prompt for chat endpoint
             user1 = kwargs.pop('prompt')
             new_query = '# Query:' + user1.split('# Query:')[-1]
